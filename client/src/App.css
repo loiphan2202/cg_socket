@@ -1,0 +1,261 @@
+.join-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.join-form {
+  background: #16213e;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 360px;
+}
+
+.join-form h1 {
+  margin-bottom: 8px;
+  color: #e94560;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.join-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #0f3460;
+  color: #eee;
+  font-size: 16px;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.join-form button {
+  width: 100%;
+  padding: 12px;
+  background: #e94560;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.join-form button:hover {
+  background: #c73650;
+}
+
+.chat-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  width: 240px;
+  background: #16213e;
+  padding: 16px;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-item.group-btn {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #0f3460;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar-item.group-btn:hover {
+  background: #1a4a7a;
+}
+
+.sidebar-item.group-btn.active {
+  background: #e94560;
+  color: white;
+}
+
+.sidebar h3 {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sidebar ul {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar li {
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: #0f3460;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar li:hover {
+  background: #1a4a7a;
+}
+
+.sidebar li.active {
+  background: #e94560;
+  color: white;
+}
+
+.badge {
+  background: #fff;
+  color: #e94560;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #16213e;
+  border-bottom: 1px solid #333;
+}
+
+.chat-header h2 {
+  font-size: 18px;
+}
+
+.kafka-badge {
+  background: #e94560;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-chat {
+  text-align: center;
+  color: #555;
+  margin-top: 80px;
+  font-size: 15px;
+}
+
+.message {
+  background: #16213e;
+  padding: 12px 16px;
+  border-radius: 10px;
+  max-width: 60%;
+  word-wrap: break-word;
+}
+
+.message.own {
+  align-self: flex-end;
+  background: #0f3460;
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  gap: 12px;
+}
+
+.message-header strong {
+  color: #e94560;
+  font-size: 13px;
+}
+
+.time {
+  color: #666;
+  font-size: 11px;
+}
+
+.message p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.send-form {
+  display: flex;
+  padding: 16px 24px;
+  gap: 12px;
+  background: #16213e;
+  border-top: 1px solid #333;
+}
+
+.send-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #0f3460;
+  color: #eee;
+  font-size: 15px;
+  outline: none;
+}
+
+.send-form button {
+  padding: 12px 24px;
+  background: #e94560;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.send-form button:hover {
+  background: #c73650;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
