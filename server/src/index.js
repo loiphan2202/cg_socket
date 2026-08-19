@@ -17,6 +17,7 @@ const io = new Server(server, {
 });
 
 const kafkaService = new KafkaService();
+let kafkaAvailable = false;
 
 const users = new Map();       // socketId -> username
 const socketIds = new Map();   // username -> socketId
@@ -46,10 +47,14 @@ io.on("connection", (socket) => {
       timestamp: new Date().toISOString(),
     };
 
-    try {
-      await kafkaService.sendMessage(message);
-    } catch (err) {
-      console.error("Kafka error, broadcasting directly:", err.message);
+    if (kafkaAvailable) {
+      try {
+        await kafkaService.sendMessage(message);
+      } catch (err) {
+        console.error("Kafka error, broadcasting directly:", err.message);
+        io.emit("message:new", message);
+      }
+    } else {
       io.emit("message:new", message);
     }
   });
@@ -67,10 +72,15 @@ io.on("connection", (socket) => {
       timestamp: new Date().toISOString(),
     };
 
-    try {
-      await kafkaService.sendMessage(message);
-    } catch (err) {
-      console.error("Kafka error, sending directly:", err.message);
+    if (kafkaAvailable) {
+      try {
+        await kafkaService.sendMessage(message);
+      } catch (err) {
+        console.error("Kafka error, sending directly:", err.message);
+        if (toSocketId) io.to(toSocketId).emit("private:new", message);
+        socket.emit("private:new", message);
+      }
+    } else {
       if (toSocketId) io.to(toSocketId).emit("private:new", message);
       socket.emit("private:new", message);
     }
@@ -101,18 +111,20 @@ async function startConsumer() {
 }
 
 async function bootstrap() {
+  const PORT = process.env.PORT || 5000;
+
   try {
     await kafkaService.connect();
+    kafkaAvailable = true;
     await startConsumer();
-
-    const PORT = process.env.PORT || 5000;
-    server.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
+    console.log("Kafka connected - running with Kafka");
   } catch (err) {
-    console.error("Failed to start server:", err);
-    process.exit(1);
+    console.warn("Kafka not available - running without Kafka (fallback mode)");
   }
+
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 }
 
 bootstrap();
